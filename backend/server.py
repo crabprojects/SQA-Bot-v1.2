@@ -514,7 +514,7 @@ async def send_telegram_message(chat_id: int, text: str):
 def get_ytd_branch_cities():
     """Get YTD data for branches and cities"""
     try:
-        if not pg_conn:
+        if not pg_conn or not PSYCOPG2_AVAILABLE:
             return """📊 Update YTD 19 September 2025
 
 🔹 PUMA :

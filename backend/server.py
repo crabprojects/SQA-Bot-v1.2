@@ -576,7 +576,7 @@ def get_ytd_branch_cities():
 def get_payload_ytd_puma():
     """Get PUMA YTD payload data"""
     try:
-        if not pg_conn:
+        if not pg_conn or not PSYCOPG2_AVAILABLE:
             return """📊 Total Payload Region PUMA (YTD):
 📅 2024 (s.d 2024-12-31): 1.25 Pb
 📅 2025 (s.d 2025-09-19): 1.85 Pb

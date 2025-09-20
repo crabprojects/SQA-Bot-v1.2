@@ -158,7 +158,7 @@ def load_query(filename: str) -> str:
 def get_payload_pb() -> float:
     """Get total payload in PB"""
     try:
-        if not pg_conn:
+        if not pg_conn or not PSYCOPG2_AVAILABLE:
             return 1.523  # Demo data
             
         sql = load_query("total_payload.sql")

@@ -197,15 +197,19 @@ async def startup_db_client():
     
     # PostgreSQL connection (with fallback)
     try:
-        pg_conn = psycopg2.connect(
-            host=PG_HOST,
-            port=PG_PORT,
-            dbname=PG_NAME,
-            user=PG_USER,
-            password=PG_PASSWORD,
-            connect_timeout=10
-        )
-        logger.info("✅ PostgreSQL connected")
+        if PSYCOPG2_AVAILABLE:
+            pg_conn = psycopg2.connect(
+                host=PG_HOST,
+                port=PG_PORT,
+                dbname=PG_NAME,
+                user=PG_USER,
+                password=PG_PASSWORD,
+                connect_timeout=10
+            )
+            logger.info("✅ PostgreSQL connected")
+        else:
+            logger.warning("⚠️ psycopg2 not available")
+            pg_conn = None
     except Exception as e:
         logger.warning(f"⚠️ PostgreSQL connection failed: {e}")
         logger.info("📝 Running in demo mode")

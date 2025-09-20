@@ -10,11 +10,21 @@ import jwt
 import hashlib
 import asyncio
 import logging
-import psycopg2
 from pathlib import Path
 import aiohttp
 from uuid import uuid4
 import json
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+try:
+    import psycopg2
+    PSYCOPG2_AVAILABLE = True
+except ImportError:
+    PSYCOPG2_AVAILABLE = False
+    print("⚠️ psycopg2 not available, PostgreSQL features will be disabled")
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
